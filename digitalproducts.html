@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiVault — Premium Digital Assets & Templates</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--accent); text-decoration: none; }
+    .badges { display: flex; gap: 0.5rem; font-size: 0.75rem; color: var(--muted); }
+    .badge { border: 1px solid var(--border); padding: 0.25rem 0.6rem; border-radius: 999px; }
+    .hero { text-align: center; padding: 4rem 5% 2.5rem; max-width: 750px; margin: 0 auto; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.2; }
+    .hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+    .filters { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .filter-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem; border-radius: 8px; cursor: pointer; font-weight: 500;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem; padding: 0 5% 4rem; max-width: 1200px; margin: 0 auto;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card-img {
+      height: 170px; display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; background: linear-gradient(135deg, #1e293b, #0f172a);
+      border-bottom: 1px solid var(--border);
+    }
+    .card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .tag { font-size: 0.75rem; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.4rem; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; flex: 1; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .price { font-size: 1.35rem; font-weight: 800; }
+    .buy-btn {
+      background: var(--accent); color: #0f172a; border: none; padding: 0.65rem 1.2rem;
+      border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .buy-btn:hover { background: var(--accent-hover); color: #fff; }
+    footer {
+      border-top: 1px solid var(--border); text-align: center; padding: 2.5rem 5%;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .pay-methods { margin-top: 0.75rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+    .pay-pill { background: var(--card); border: 1px solid var(--border); padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.8rem; color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">DigiVault</a>
+    <div class="badges">
+      <span class="badge">Instant Download</span>
+      <span class="badge">Secure Checkout</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Ready-to-Use Digital Products & Templates</h1>
+    <p>Download high-converting business templates, e-books, and automation kits immediately after checkout.</p>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
+      <button class="filter-btn" onclick="filterProducts('templates', this)">Templates</button>
+      <button class="filter-btn" onclick="filterProducts('ebooks', this)">E-Books</button>
+      <button class="filter-btn" onclick="filterProducts('software', this)">Scripts & Kits</button>
+    </div>
+  </section>
+
+  <main class="grid" id="product-grid"></main>
+
+  <footer>
+    <p>Accepted Payment Methods</p>
+    <div class="pay-methods">
+      <span class="pay-pill">Visa / Mastercard</span>
+      <span class="pay-pill">PayPal</span>
+      <span class="pay-pill">Google Pay</span>
+      <span class="pay-pill">Apple Pay</span>
+    </div>
+    <p style="margin-top: 1.25rem;">&copy; 2026 DigiVault Store. Hosted on GitHub Pages.</p>
+  </footer>
+
+  <!-- Optional: Lemon Squeezy Overlay Script (uncomment when using Lemon Squeezy links) -->
+  <!-- <script src="https://lemonsqueezy.com" defer></script> -->
+
+  <script>
+    // SAMPLE DIGITAL PRODUCTS — Replace 'checkoutUrl' with your real Lemon Squeezy, Payhip, or Gumroad product link
+    const products = [
+      {
+        id: 1,
+        category: "templates",
+        icon: "📊",
+        tag: "Notion + Excel Template",
+        title: "Freelancer Finance & Invoice Tracker",
+        description: "Automated income, expense, and client invoice dashboard built for solo founders and freelancers. Includes PDF guide.",
+        price: "$19.00",
+        checkoutUrl: "https://payhip.com" // Replace with your product checkout URL
+      },
+      {
+        id: 2,
+        category: "ebooks",
+        icon: "📘",
+        tag: "PDF E-Book (85 Pages)",
+        title: "AI Prompt Engineering Playbook",
+        description: "150+ tested business, marketing, and coding prompts with step-by-step workflows for daily productivity.",
+        price: "$14.00",
+        checkoutUrl: "https://payhip.com"
+      },
+      {
+        id: 3,
+        category: "software",
+        icon: "⚙️",
+        tag: "Python + Batch Script Pack",
+        title: "Windows & Workflow Automation Kit",
+        description: "12 ready-to-run desktop scripts to automate file backups, batch renaming, and system optimization.",
+        price: "$24.00",
+        checkoutUrl: "https://payhip.com"
+      },
+      {
+        id: 4,
+        category: "templates",
+        icon: "🎨",
+        tag: "Canva Bundle (60 Slides)",
+        title: "Startup Pitch Deck & Brand Kit",
+        description: "Editable investor pitch deck templates, social media banners, and brand guidelines for new businesses.",
+        price: "$29.00",
+        checkoutUrl: "https://payhip.com"
+      }
+    ];
+
+    const grid = document.getElementById("product-grid");
+
+    function renderProducts(filter = "all") {
+      grid.innerHTML = "";
+      const filtered = filter === "all" ? products : products.filter(p => p.category === filter);
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img">${item.icon}</div>
+          <div class="card-body">
+            <span class="tag">${item.tag}</span>
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+            <div class="card-footer">
+              <span class="price">${item.price}</span>
+              <a href="${item.checkoutUrl}" target="_blank" rel="noopener" class="buy-btn lemonsqueezy-button">Buy Now</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterProducts(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts(category);
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
